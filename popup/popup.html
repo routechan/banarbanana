@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BanarBanana</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ヘッダー -->
+    <header>
+      <div class="header-left">
+        <span class="logo">🍌 BanarBanana</span>
+      </div>
+      <div class="header-right">
+        <label class="toggle" title="拡張機能全体のON/OFF">
+          <input type="checkbox" id="globalToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- 現在のサイト情報 -->
+    <div id="siteInfo">
+      <div class="site-url" id="currentSiteUrl">読み込み中...</div>
+      <button id="addSiteBtn" class="btn btn-primary" style="display:none">このサイトを追加</button>
+    </div>
+
+    <!-- サイト未登録 -->
+    <div id="noSiteMsg" class="empty-msg" style="display:none">
+      <p>このサイトはまだ登録されていません。</p>
+      <button id="addSiteBtn2" class="btn btn-primary">このサイトを追加</button>
+    </div>
+
+    <!-- バナー一覧パネル -->
+    <div id="sitePanel" style="display:none">
+      <div class="panel-header">
+        <span>バナー一覧</span>
+        <button id="addBannerBtn" class="btn btn-primary btn-sm">＋ バナーを追加</button>
+      </div>
+      <div id="bannerList" class="banner-list"></div>
+      <div class="form-actions" style="padding:8px 14px;border-top:1px solid #eee">
+        <button id="deleteSiteBtn" class="btn btn-danger">このサイトを削除</button>
+      </div>
+    </div>
+
+    <!-- バナー編集パネル -->
+    <div id="bannerEditPanel" style="display:none">
+      <div class="panel-header">
+        <button id="backToListBtn" class="btn btn-secondary btn-sm">← 戻る</button>
+        <span id="bannerEditTitle">バナーを編集</span>
+      </div>
+
+      <!-- タブ -->
+      <div class="tabs">
+        <button class="tab active" data-tab="overview">概要</button>
+        <button class="tab" data-tab="images">画像</button>
+        <button class="tab" data-tab="display">表示設定</button>
+      </div>
+
+      <!-- 概要タブ -->
+      <div class="tab-content active" id="tab-overview">
+        <div class="form-group">
+          <label>URLパターン</label>
+          <input type="text" id="matchPattern" placeholder="例: https://example.com/*">
+          <small>* はワイルドカードとして使えます</small>
+        </div>
+        <div class="form-group row">
+          <label>このサイトを有効にする</label>
+          <label class="toggle">
+            <input type="checkbox" id="siteEnabled" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>バナー位置</label>
+          <div class="position-grid">
+            <button class="pos-btn" data-pos="top">上</button>
+            <button class="pos-btn" data-pos="bottom">下</button>
+            <button class="pos-btn" data-pos="left">左</button>
+            <button class="pos-btn" data-pos="right">右</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="saveBtn" class="btn btn-primary">保存</button>
+        </div>
+      </div>
+
+      <!-- 画像タブ -->
+      <div class="tab-content" id="tab-images">
+        <div id="imageList" class="image-list"></div>
+        <div class="form-actions">
+          <label class="btn btn-secondary" for="imageInput">画像を追加</label>
+          <input type="file" id="imageInput" accept="image/*" multiple style="display:none">
+        </div>
+        <div class="form-actions" style="margin-top:8px">
+          <button id="saveImagesBtn" class="btn btn-primary">保存</button>
+        </div>
+      </div>
+
+      <!-- 表示設定タブ -->
+      <div class="tab-content" id="tab-display">
+        <div class="form-group">
+          <label>バナーサイズ</label>
+          <div class="preset-grid">
+            <button class="preset-btn" data-w="728" data-h="90">728×90<small>リーダーボード</small></button>
+            <button class="preset-btn" data-w="300" data-h="250">300×250<small>ミディアム</small></button>
+            <button class="preset-btn" data-w="160" data-h="600">160×600<small>スカイスクラパー</small></button>
+            <button class="preset-btn" data-w="320" data-h="50">320×50<small>モバイル</small></button>
+          </div>
+          <div class="size-preview" id="sizePreview">サイズ未選択</div>
+        </div>
+        <div class="form-group">
+          <label>表示モード</label>
+          <div class="radio-group">
+            <label><input type="radio" name="displayMode" value="slideshow"> スライドショー（自動切替）</label>
+            <label><input type="radio" name="displayMode" value="random"> ランダム（ページ読込時）</label>
+          </div>
+        </div>
+        <div class="form-group" id="intervalGroup">
+          <label>切替間隔（秒）</label>
+          <input type="number" id="slideshowInterval" min="1" max="60" value="5">
+        </div>
+        <div class="form-actions">
+          <button id="saveDisplayBtn" class="btn btn-primary">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

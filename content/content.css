@@ -1,0 +1,7 @@
+/* Shadow DOMを使うため、ホスト要素のスタイルのみ定義 */
+#banarbanana-host {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: auto;
+}
